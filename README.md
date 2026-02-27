@@ -13,8 +13,8 @@ This project is still in beta. Beware of ridiculous setup work
 
 3. It should then be sufficient to run the frontend with `npm run dev`
 
-4. Setup the backend:
-- Create a file and name it `.env`. Add a single line: `GEMINI_API_KEY = "YOUR_API_KEY"`. 
+4. Setup the backend: 
+- Enter the folder `backend`. Create a file and name it `.env`. Add a single line: `GEMINI_API_KEY = "YOUR_API_KEY"`. 
 Since this project is not to be deployed at scale yet, no API key will be provided, make your own.
 
 5. Then run `node server.js`
