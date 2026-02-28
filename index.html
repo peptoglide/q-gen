@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Question Generator</title>
+    <title>Question Generator - AI-Powered Learning Tool</title>
+    
+    <!-- MathJax Configuration for rendering mathematical equations -->
     <script>
       window.MathJax = {
           tex: {
@@ -16,17 +18,20 @@
               fontCache: 'global'
           }
       };
-  </script>
-  
-  <script
-      id="MathJax-script"
-      async
-      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
-  </script>
-  
+    </script>
+    
+    <!-- MathJax Script for equation rendering -->
+    <script
+        id="MathJax-script"
+        async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
   </head>
   <body>
+    <!-- Main application root -->
     <div id="root"></div>
+    
+    <!-- React app entry point -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
