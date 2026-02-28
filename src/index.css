@@ -1,71 +1,174 @@
 /* ============================================
-   VARIABLES & ROOT STYLES
+   DESIGN TOKENS & CSS VARIABLES
    ============================================ */
+
 :root {
     /* Color Palette */
-    --primary-color: #3b82f6;
-    --primary-hover: #2563eb;
-    --secondary-color: #f3f4f6;
-    --text-primary: #1f2937;
-    --text-secondary: #6b7280;
-    --border-color: #e5e7eb;
-    --success-color: #10b981;
-    --danger-color: #ef4444;
-    --bg-dark: #0f172a;
+    --color-primary: #3b82f6;
+    --color-primary-dark: #2563eb;
+    --color-primary-light: #dbeafe;
+    
+    --color-secondary: #6366f1;
+    --color-secondary-dark: #4f46e5;
+    
+    --color-success: #10b981;
+    --color-success-light: #d1fae5;
+    
+    --color-danger: #ef4444;
+    
+    --color-text-primary: #1f2937;
+    --color-text-secondary: #6b7280;
+    --color-text-light: #9ca3af;
+    
+    --color-bg-primary: #ffffff;
+    --color-bg-secondary: #f9fafb;
+    --color-bg-tertiary: #f3f4f6;
+    
+    --color-border: #e5e7eb;
+    --color-border-light: #f3f4f6;
+    
+    /* Spacing Scale */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
     
     /* Typography */
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Courier New', monospace;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--text-primary);
+    --font-family-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    --font-family-mono: 'Courier New', 'Monaco', 'Menlo', monospace;
+    --font-size-body: 1rem;
+    --font-size-sm: 0.875rem;
+    --font-size-lg: 1.125rem;
+    --line-height: 1.6;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    /* Border Radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    
+    /* Transitions */
+    --transition-fast: 150ms ease-in-out;
+    --transition-normal: 250ms ease-in-out;
+    --transition-slow: 350ms ease-in-out;
 }
 
 /* ============================================
-   GLOBAL STYLES
+   GLOBAL RESET & BASE STYLES
    ============================================ */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html, body {
-    height: 100%;
-    background-color: #f9fafb;
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    font-weight: 400;
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-secondary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 /* ============================================
-   LAYOUT & CONTAINER
+   APP LAYOUT STRUCTURE
    ============================================ */
-#root {
+
+/* Main app wrapper - flexbox column layout */
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
-    padding: 2rem 1rem;
-    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+    background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-tertiary) 100%);
 }
 
-div {
-    /* Main app container styles applied via parent */
+/* Header - sticky top section */
+.app-header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    padding: var(--spacing-2xl) var(--spacing-md);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+}
+
+.header-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.app-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    letter-spacing: -0.5px;
+}
+
+.app-subtitle {
+    font-size: var(--font-size-lg);
+    opacity: 0.95;
+    font-weight: 400;
+}
+
+/* Main content area - grows to fill available space */
+.app-main {
+    flex: 1;
+    padding: var(--spacing-2xl) var(--spacing-md);
+}
+
+/* Content container - max-width centered layout */
+.content-container {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Footer - sticky bottom section */
+.app-footer {
+    background-color: var(--color-bg-primary);
+    border-top: 1px solid var(--color-border);
+    padding: var(--spacing-xl) var(--spacing-md);
+    text-align: center;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.footer-content p {
+    margin: var(--spacing-sm) 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.footer-text {
+    font-style: italic;
 }
 
 /* ============================================
    TYPOGRAPHY
    ============================================ */
+
 h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
-    margin-bottom: 1rem;
-    color: var(--text-primary);
-}
-
-h1 {
-    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-primary);
 }
 
 h2 {
-    font-size: 2rem;
+    font-size: 1.875rem;
 }
 
 h3 {
@@ -74,193 +177,423 @@ h3 {
 
 h4 {
     font-size: 1.25rem;
-    margin-top: 1.5rem;
-    margin-bottom: 0.75rem;
-    color: var(--primary-color);
 }
 
 p {
-    margin-bottom: 1rem;
-    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-secondary);
+}
+
+/* ============================================
+   CARDS - UPLOAD, QUESTION, SOLUTION
+   ============================================ */
+
+.card-header {
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--color-border-light);
+}
+
+.card-header h2,
+.card-header h3 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.card-description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    margin: 0;
+}
+
+.card-body {
+    padding: var(--spacing-lg);
+    background-color: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+    line-height: 1.8;
+    word-break: break-word;
+    overflow-x: auto;
+}
+
+/* Upload Card */
+.upload-card {
+    background: var(--color-bg-primary);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-2xl);
+    transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+}
+
+.upload-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.upload-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Question Card */
+.question-card {
+    background: var(--color-bg-primary);
+    border-left: 4px solid var(--color-primary);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-xl);
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Solution Card */
+.solution-card {
+    background: var(--color-bg-primary);
+    border-left: 4px solid var(--color-success);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-xl);
+    animation: slideIn 0.3s ease-out 0.1s backwards;
+}
+
+.question-card .card-header h3 {
+    color: var(--color-primary);
+}
+
+.solution-card .card-header h3 {
+    color: var(--color-success);
+}
+
+/* ============================================
+   QUESTION DISPLAY & NAVIGATION
+   ============================================ */
+
+.question-display {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Navigation Controls */
+.navigation-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-2xl);
+    flex-wrap: wrap;
+}
+
+.question-counter {
+    text-align: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--color-bg-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    flex: 0 1 auto;
+}
+
+.counter-text {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+}
+
+.counter-text strong {
+    color: var(--color-primary);
+    font-weight: 600;
 }
 
 /* ============================================
    INPUT ELEMENTS
    ============================================ */
-input[type="file"] {
+
+.file-input {
     display: block;
-    padding: 0.75rem 1rem;
-    margin: 1rem 0;
-    border: 2px solid var(--border-color);
-    border-radius: 0.5rem;
-    background-color: white;
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-body);
     cursor: pointer;
-    transition: all 0.3s ease;
-    font-family: inherit;
+    transition: all var(--transition-normal);
 }
 
-input[type="file"]:hover {
-    border-color: var(--primary-color);
+.file-input:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
 }
 
-input[type="file"]:focus {
+.file-input:focus {
     outline: none;
-    border-color: var(--primary-color);
+    border-color: var(--color-primary);
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.file-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 /* ============================================
    BUTTONS
    ============================================ */
-button {
-    padding: 0.75rem 1.5rem;
-    margin: 0.5rem 0.5rem 0.5rem 0;
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 0.5rem;
-    font-size: 1rem;
+
+.btn {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-body);
     font-weight: 500;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-lg);
     cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
-}
-
-button:hover {
-    background-color: var(--primary-hover);
-    box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
-    transform: translateY(-1px);
-}
-
-button:active {
-    transform: translateY(0);
-    box-shadow: 0 1px 2px rgba(59, 130, 246, 0.2);
-}
-
-button:disabled {
-    background-color: #9ca3af;
-    cursor: not-allowed;
-    opacity: 0.6;
-}
-
-/* Navigation Buttons */
-button:nth-child(1),
-button:nth-child(2) {
-    min-width: 100px;
-}
-
-/* ============================================
-   CONTENT SECTIONS
-   ============================================ */
-.question-section,
-.solution-section {
-    background: white;
-    padding: 1.5rem;
-    margin: 1.5rem 0;
-    border-radius: 0.75rem;
-    border-left: 4px solid var(--primary-color);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-
-.solution-section {
-    border-left-color: var(--success-color);
-    background-color: #f0fdf4;
-}
-
-/* ============================================
-   MATH RENDERER
-   ============================================ */
-div[mathjax-content],
-.math-content {
-    padding: 1rem;
-    background-color: #f9fafb;
-    border-radius: 0.5rem;
-    overflow-x: auto;
-    line-height: 1.8;
-}
-
-/* ============================================
-   CONTROLS & HEADER
-   ============================================ */
-.controls,
-.upload-section {
-    background: white;
-    padding: 2rem;
-    border-radius: 0.75rem;
-    margin-bottom: 2rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    max-width: 600px;
-}
-
-.upload-section h2 {
-    margin-bottom: 1.5rem;
-}
-
-.controls {
-    display: flex;
-    gap: 1rem;
+    transition: all var(--transition-normal);
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    margin-top: 1rem;
-    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    text-decoration: none;
+    user-select: none;
+    white-space: nowrap;
+}
+
+/* Primary Button */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-dark);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    background-color: #9ca3af;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-bg-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.btn-secondary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Large Button */
+.btn-large {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
 }
 
 /* ============================================
    RESPONSIVE DESIGN
    ============================================ */
+
+/* Tablet Screens (768px and below) */
 @media (max-width: 768px) {
     :root {
-        font-size: 14px;
+        --font-size-body: 1rem;
+        --spacing-2xl: 1.5rem;
     }
 
-    #root {
-        padding: 1rem 0.5rem;
+    .app-header {
+        padding: var(--spacing-xl) var(--spacing-md);
     }
 
-    h1 {
-        font-size: 1.75rem;
+    .app-title {
+        font-size: 2rem;
+    }
+
+    .app-subtitle {
+        font-size: var(--font-size-body);
+    }
+
+    .app-main {
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .upload-card,
+    .question-card,
+    .solution-card {
+        padding: var(--spacing-lg);
+    }
+
+    .navigation-controls {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .navigation-controls .btn {
+        width: 100%;
+    }
+
+    .question-counter {
+        width: 100%;
+    }
+
+    .card-header {
+        margin-bottom: var(--spacing-md);
+    }
+
+    .card-body {
+        padding: var(--spacing-md);
     }
 
     h2 {
         font-size: 1.5rem;
     }
 
-    button {
-        padding: 0.65rem 1.25rem;
-        font-size: 0.95rem;
-        min-width: 80px;
-    }
-
-    .controls {
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-
-    button {
-        width: 100%;
-    }
-
-    .upload-section {
-        padding: 1.5rem 1rem;
+    h3 {
+        font-size: 1.25rem;
     }
 }
 
+/* Mobile Screens (480px and below) */
 @media (max-width: 480px) {
-    #root {
-        padding: 0.5rem;
+    :root {
+        --font-size-body: 0.95rem;
+        --spacing-xl: 1.25rem;
+        --spacing-lg: 1rem;
     }
 
-    .question-section,
-    .solution-section {
-        padding: 1rem;
-        margin: 1rem 0;
+    .app-header {
+        padding: var(--spacing-lg) var(--spacing-md);
     }
 
-    h4 {
+    .app-title {
+        font-size: 1.5rem;
+    }
+
+    .app-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .app-main {
+        padding: var(--spacing-lg) var(--spacing-sm);
+    }
+
+    .content-container {
+        padding: 0;
+    }
+
+    .upload-card,
+    .question-card,
+    .solution-card {
+        padding: var(--spacing-md);
+        border-radius: var(--radius-md);
+    }
+
+    .card-body {
+        padding: var(--spacing-md);
+        font-size: 0.95rem;
+    }
+
+    .btn {
+        padding: var(--spacing-md) var(--spacing-lg);
+        font-size: var(--font-size-sm);
+    }
+
+    .btn-large {
+        padding: var(--spacing-md) var(--spacing-lg);
+        font-size: var(--font-size-body);
+    }
+
+    .file-input {
+        padding: var(--spacing-md);
+        font-size: 0.95rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    h3 {
         font-size: 1.1rem;
     }
 
-    button {
-        padding: 0.6rem 1rem;
-        font-size: 0.9rem;
+    .counter-text {
+        font-size: 0.85rem;
+    }
+
+    .app-footer {
+        padding: var(--spacing-lg) var(--spacing-sm);
+    }
+
+    .footer-content p {
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+/* Focus visible for keyboard navigation */
+.btn:focus-visible,
+.file-input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
